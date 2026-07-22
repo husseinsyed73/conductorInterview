@@ -25,10 +25,10 @@ python3 -m venv .venv
 
 ## How it works
 
-- `find_headers(text)` — finds every scale header on a page ("(Dollars in Millions)", "($M)") and returns where it sits and what it multiplies by.
+- `find_headers(text)` — reads multipliers from page headers like "(Dollars in Millions)" or "($M)", and returns where each one sits and what it multiplies by.
 - `resolve_multiplier(text, number_match, headers)` — decides the one multiplier for a number: the word right after it, else the closest header above it (if it looks like abbreviated money), else ×1.
 - `find_max_numbers(pdf_path)` — walks every page, runs the two functions above on every number, and keeps the biggest raw and adjusted values.
 
 ## Tests
 
-`test_set.py` splits the document into 10 page chunks and then checks the max of those chunks against the script
+`test_set.py` splits the document into 10-page chunks (1-10), (11-20), etc. I found the max of each chunk myself, then each chunk gets passed into the main script to see if the maxes line up.

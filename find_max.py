@@ -84,7 +84,7 @@ def resolve_multiplier(text, number_match, headers) -> float:
 
     has_decimal = "." in token                                         # 8,818.877
     has_dollar = text[max(0, start - 2):start].rstrip().endswith("$")  # $9,982
-    written_out = value >= 1e6                                         # $6,000,000 is already full, dont double scale
+    written_out = value >= 1e6                                         # if the number is written out with over 2 commas (1,000,000), its probably not scaled by a header "in millions"
 
     if (has_decimal or has_dollar) and not written_out:
         # the closest header above the number wins

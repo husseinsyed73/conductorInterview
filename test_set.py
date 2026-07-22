@@ -1,8 +1,10 @@
 """
-test set 
+test set
 
-I basically created a test set where I split the doc into groups of ten pages 
-then found the max of those subgroups and then passed those into the main script 
+splits the doc into 10-page chunks (1-10), (11-20), etc. I found the max of
+each chunk myself, then each chunk gets passed into the main script to see if
+the maxes line up.
+
 Usage:  python test_set.py
 """
 
